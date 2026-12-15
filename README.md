@@ -1,40 +1,29 @@
-# Quant Finance Lab | Laboratório de Finanças Quantitativas
+# Quant Finance Lab — v2.0
 
-Projeto educacional de Lucas Cirilo: uma introdução à análise de séries de preços e retornos, com foco em análise de risco. Não é artigo científico, pesquisa inédita, recomendação de investimento ou evidência empírica sobre um ativo real.
+Laboratório de análise quantitativa de ativos e carteiras. Interface bilíngue, execução local, sem dependências externas.
 
-**Demonstração:** https://lucas-cirilo.github.io/projetos/quant-finance-lab/
+**Aplicação:** https://lucas-cirilo.github.io/projetos/quant-finance-lab/
 
-## O que faz
+## Módulos
+- Comparação de duas séries de preços alinhadas, com 20 a 3000 retornos.
+- Carteira hipotética de dois ativos, pesos constantes e rebalanceamento a cada período, sem custos.
+- Retorno acumulado, retorno geométrico anualizado, volatilidade anualizada (desvio padrão amostral × raiz da frequência), Sharpe anualizado (média aritmética do excesso de retorno sobre taxa livre de risco equivalente por período / desvio padrão × raiz da frequência), drawdown máximo.
+- Correlação de Pearson, beta da carteira em relação ao ativo B e curva risco-retorno de combinações long-only (média aritmética anualizada, não retorno geométrico).
+- Peso de mínima variância amostral de A, restrito a 0–100%.
+- VaR histórico: negativo do quantil inferior dos retornos (interpolação linear). ES histórico: negativo da média ponderada da cauda empírica, com peso fracionário na fronteira. Ambos por período, em convenção de perda; podem ser negativos quando a cauda é positiva.
+- Simulação bootstrap Monte Carlo: 1500 trajetórias, semente fixa 42, amostragem independente com reposição dos retornos históricos da carteira, horizontes de 1 a 252 períodos. Percentis 5, 50 e 95 e frequência de perda terminal no cenário simulado.
 
-Recebe uma sequência cronológica de preços positivos, um por período, e calcula:
-- retorno simples: r(t) = P(t)/P(t-1) - 1;
-- retorno logarítmico: ln(P(t)) - ln(P(t-1));
-- retorno acumulado: P(t)/P(0) - 1;
-- média aritmética dos retornos simples;
-- volatilidade amostral por período (desvio padrão com denominador n-1);
-- drawdown em cada período: P(t)/máximo histórico até t - 1, e drawdown máximo (o valor mais negativo).
+## Entrada
+Cole duas colunas de preços positivos, uma linha por período, separadas por ponto e vírgula, sem cabeçalho. Aceita decimal com ponto ou vírgula. As séries devem estar cronologicamente alinhadas, igualmente espaçadas e em moeda comparável. Exemplo inicial com 253 preços simulados determinísticos, não cotações reais. A taxa livre de risco anual é um parâmetro hipotético, não uma cotação do CDI.
 
-Os dados iniciais são **simulados**, não cotações. São necessários pelo menos três preços, produzindo dois retornos. Os intervalos devem ser igualmente espaçados. Não há ajuste automático de dividendos, desdobramentos, custos ou inflação. Se usar dados reais, escolha preços ajustados adequados ao objetivo. Não anualizamos métricas nem inferimos previsibilidade ou estacionariedade.
+## Limitações
+Não inclui custos, impostos, inflação, proventos ou ajustes automáticos. Retorno e volatilidade anualizados assumem frequência escolhida e não são previsões. O beta usa B como referência, não necessariamente índice de mercado. A mínima variância é estimada na amostra e não é uma recomendação. VaR e ES podem ser instáveis em amostras curtas, especialmente a 99%. O bootstrap IID ignora dependência serial, regimes e agrupamento de volatilidade. Os percentis não são intervalos de confiança de uma previsão real. Dados e cálculos permanecem no navegador. Não é artigo científico nem aconselhamento de investimento.
 
-## Executar
-
-Abra index.html diretamente em um navegador moderno. Sem dependências externas, cadastro, envio de dados ou instalação. A versão em inglês está em en.html.
-
-Para executar os testes do motor de cálculo (Node.js 18+):
+## Executar e testar
+Abra index.html ou en.html em navegador moderno. O motor é incluído nas páginas autocontidas e também em metrics.mjs.
 ```sh
-node test.mjs
+node test-v2.mjs
 ```
 
-O módulo metrics.mjs contém o mesmo motor utilizado nas duas páginas HTML. As páginas são autocontidas para permitir execução local.
-
-## Exemplo verificável
-
-Para preços 100, 110 e 100: retornos de +10% e -9,0909%, retorno acumulado de 0% e drawdown máximo de -9,0909%. A soma dos retornos logarítmicos é zero. A média aritmética dos retornos simples não representa o retorno acumulado.
-
-## Exercícios de estudo
-
-1. Explique por que uma queda de 10% exige uma alta de 11,11% para recuperar o preço inicial.
-2. Compare duas sequências com o mesmo retorno acumulado e drawdowns diferentes.
-3. Demonstre por que o desvio padrão amostral usa n-1, e por que não prova estacionariedade.
-
-Revisão e estudo pelo responsável pelo portfólio são etapas de aprendizagem, não credenciais já adquiridas.
+## Desenvolvimento
+Projeto educacional para estudo, revisão e validação pelo responsável pelo portfólio. Não representa credencial acadêmica nem autoria científica independente.
