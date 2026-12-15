@@ -20,7 +20,7 @@ Cole duas colunas de preços positivos, uma linha por período, separadas por po
 Não inclui custos, impostos, inflação, proventos ou ajustes automáticos. Retorno e volatilidade anualizados assumem frequência escolhida e não são previsões. O beta usa B como referência, não necessariamente índice de mercado. A mínima variância é estimada na amostra e não é uma recomendação. VaR e ES podem ser instáveis em amostras curtas, especialmente a 99%. O bootstrap IID ignora dependência serial, regimes e agrupamento de volatilidade. Os percentis não são intervalos de confiança de uma previsão real. Dados e cálculos permanecem no navegador. Não é artigo científico nem aconselhamento de investimento.
 
 ## Executar e testar
-Abra index.html ou en.html em navegador moderno. O motor é incluído nas páginas autocontidas e também em metrics.mjs.
+Abra index.html ou en.html em navegador moderno. O motor é incluído nas páginas autocontidas e também em metrics-v2.mjs.
 ```sh
 node test-v2.mjs
 ```
